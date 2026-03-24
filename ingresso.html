@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Quero Assistir! - Portal FIFA 2026</title>
+</head>
+<body>
+
+  <header>
+    <h1>Portal FIFA - Copa do Mundo 2026</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="sedes.html">Cidades e Estádios</a></li>
+        <li><a href="grupos.html">Grupos</a></li>
+        <li><a href="ingresso.html">Quero Assistir!</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <hr>
+
+  <main>
+    <h2>Quero Assistir! - Pré-cadastro para Ingressos</h2>
+
+    <p>
+      Preencha o formulário abaixo para se cadastrar e receber informações sobre
+      a venda de ingressos para a Copa do Mundo 2026!
+    </p>
+
+    <p>
+      <strong>Atenção:</strong> Este é apenas um pré-cadastro. A venda oficial de ingressos
+      será feita pelo site da <abbr title="Fédération Internationale de Football Association">FIFA</abbr>.
+    </p>
+
+    <hr>
+
+    <form action="#" method="post">
+
+      <fieldset>
+        <legend>Dados Pessoais</legend>
+
+        <p>
+          <label for="nome">Nome completo: *</label><br>
+          <input type="text" id="nome" name="nome" placeholder="Digite seu nome completo" required size="40">
+        </p>
+
+        <p>
+          <label for="email">E-mail: *</label><br>
+          <input type="email" id="email" name="email" placeholder="seuemail@exemplo.com" required size="40">
+        </p>
+
+        <p>
+          <label for="telefone">Telefone:</label><br>
+          <input type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000" size="20">
+        </p>
+
+        <p>
+          <label for="data_nascimento">Data de nascimento:</label><br>
+          <input type="date" id="data_nascimento" name="data_nascimento">
+        </p>
+
+        <p>
+          <label for="pais">País de residência:</label><br>
+          <input type="text" id="pais" name="pais" placeholder="Ex: Brasil" size="30">
+        </p>
+
+      </fieldset>
+
+      <br>
+
+      <fieldset>
+        <legend>Informações sobre os Ingressos</legend>
+
+        <p>
+          <label for="selecao">Seleção que você torce: *</label><br>
+          <select id="selecao" name="selecao" required>
+            <option value="">-- Escolha uma seleção --</option>
+            <optgroup label="América do Sul">
+              <option value="brasil">🇧🇷 Brasil</option>
+              <option value="argentina">🇦🇷 Argentina</option>
+              <option value="uruguai">🇺🇾 Uruguai</option>
+              <option value="colombia">🇨🇴 Colômbia</option>
+              <option value="chile">🇨🇱 Chile</option>
+              <option value="equador">🇪🇨 Equador</option>
+              <option value="paraguai">🇵🇾 Paraguai</option>
+              <option value="bolivia">🇧🇴 Bolívia</option>
+              <option value="peru">🇵🇪 Peru</option>
+              <option value="venezuela">🇻🇪 Venezuela</option>
+            </optgroup>
+            <optgroup label="América do Norte e Central">
+              <option value="eua">🇺🇸 Estados Unidos</option>
+              <option value="mexico">🇲🇽 México</option>
+              <option value="canada">🇨🇦 Canadá</option>
+              <option value="costa_rica">🇨🇷 Costa Rica</option>
+              <option value="jamaica">🇯🇲 Jamaica</option>
+            </optgroup>
+            <optgroup label="Europa">
+              <option value="franca">🇫🇷 França</option>
+              <option value="alemanha">🇩🇪 Alemanha</option>
+              <option value="espanha">🇪🇸 Espanha</option>
+              <option value="portugal">🇵🇹 Portugal</option>
+              <option value="england">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Inglaterra</option>
+              <option value="italia">🇮🇹 Itália</option>
+              <option value="holanda">🇳🇱 Holanda</option>
+              <option value="belgica">🇧🇪 Bélgica</option>
+            </optgroup>
+            <optgroup label="África">
+              <option value="marrocos">🇲🇦 Marrocos</option>
+              <option value="senegal">🇸🇳 Senegal</option>
+              <option value="nigeria">🇳🇬 Nigéria</option>
+              <option value="camaroes">🇨🇲 Camarões</option>
+            </optgroup>
+            <optgroup label="Ásia e Oceania">
+              <option value="japao">🇯🇵 Japão</option>
+              <option value="coreia_sul">🇰🇷 Coreia do Sul</option>
+              <option value="australia">🇦🇺 Austrália</option>
+              <option value="arabia_saudita">🇸🇦 Arábia Saudita</option>
+            </optgroup>
+            <option value="outro">Outro</option>
+          </select>
+        </p>
+
+        <p>
+          <label for="quantidade">Quantidade de ingressos desejados: *</label><br>
+          <input type="number" id="quantidade" name="quantidade" min="1" max="10" value="1" required>
+          <br>
+          <small>Mínimo: 1 ingresso | Máximo: 10 ingressos por pessoa</small>
+        </p>
+
+        <p>
+          <label for="fase">Fase do torneio de interesse:</label><br>
+          <select id="fase" name="fase">
+            <option value="">-- Selecione --</option>
+            <option value="grupos">Fase de Grupos</option>
+            <option value="oitavas">Oitavas de Final</option>
+            <option value="quartas">Quartas de Final</option>
+            <option value="semifinal">Semifinal</option>
+            <option value="final">Final</option>
+            <option value="qualquer">Qualquer jogo</option>
+          </select>
+        </p>
+
+        <p>
+          <label for="cidade">Cidade de preferência para assistir:</label><br>
+          <select id="cidade" name="cidade">
+            <option value="">-- Selecione --</option>
+            <option value="cidade_mexico">Cidade do México - México</option>
+            <option value="guadalajara">Guadalajara - México</option>
+            <option value="monterrey">Monterrey - México</option>
+            <option value="vancouver">Vancouver - Canadá</option>
+            <option value="toronto">Toronto - Canadá</option>
+            <option value="los_angeles">Los Angeles - EUA</option>
+            <option value="miami">Miami - EUA</option>
+            <option value="nova_york">Nova York/Nova Jersey - EUA</option>
+            <option value="dallas">Dallas - EUA</option>
+            <option value="qualquer_cidade">Qualquer cidade</option>
+          </select>
+        </p>
+
+      </fieldset>
+
+      <br>
+
+      <fieldset>
+        <legend>Informações Extras</legend>
+
+        <p>
+          <label>Como ficou sabendo do portal?</label><br>
+          <input type="radio" id="redes_sociais" name="origem" value="redes_sociais">
+          <label for="redes_sociais">Redes sociais</label><br>
+          <input type="radio" id="amigos" name="origem" value="amigos">
+          <label for="amigos">Indicação de amigos</label><br>
+          <input type="radio" id="busca" name="origem" value="busca">
+          <label for="busca">Busca no Google</label><br>
+          <input type="radio" id="outro_origem" name="origem" value="outro">
+          <label for="outro_origem">Outro</label>
+        </p>
+
+        <p>
+          <label for="observacoes">Observações adicionais:</label><br>
+          <textarea id="observacoes" name="observacoes" rows="4" cols="50"
+            placeholder="Escreva aqui qualquer informação adicional..."></textarea>
+        </p>
+
+        <p>
+          <input type="checkbox" id="termos" name="termos" required>
+          <label for="termos">
+            Eu aceito receber informações sobre a Copa do Mundo 2026 por e-mail. *
+          </label>
+        </p>
+
+        <p>
+          <input type="checkbox" id="newsletter" name="newsletter">
+          <label for="newsletter">
+            Quero receber a newsletter do Portal FIFA 2026.
+          </label>
+        </p>
+
+      </fieldset>
+
+      <br>
+
+      <p>* Campos obrigatórios</p>
+
+      <p>
+        <input type="submit" value="Fazer Pré-Cadastro">
+        &nbsp;&nbsp;
+        <input type="reset" value="Limpar Formulário">
+      </p>
+
+    </form>
+
+    <hr>
+
+    <section>
+      <h3>Informações Importantes</h3>
+      <ul>
+        <li>O pré-cadastro não garante a compra dos ingressos.</li>
+        <li>A venda oficial será feita pelo site da <abbr title="Fédération Internationale de Football Association">FIFA</abbr> em datas a confirmar.</li>
+        <li>Os ingressos serão vendidos por sorteio para os jogos mais concorridos.</li>
+        <li>
+          Os preços ainda não foram anunciados. Acesse o
+          <a href="https://www.fifa.com" target="_blank">site oficial da FIFA</a>
+          para se manter atualizado.
+        </li>
+        <li>Crianças menores de 5 anos geralmente não precisam de ingresso (verificar regras oficiais).</li>
+      </ul>
+    </section>
+
+    <hr>
+
+    <section>
+      <h3>Datas Importantes</h3>
+      <ul>
+        <li>Jogo de Abertura: <time datetime="2026-06-11">11 de junho de 2026</time> - Estádio Azteca, México</li>
+        <li>Fase de Grupos: <time datetime="2026-06-11">11 de junho</time> a <time datetime="2026-06-27">27 de junho de 2026</time></li>
+        <li>Oitavas de Final: <time datetime="2026-06-29">29 de junho</time> a <time datetime="2026-07-04">04 de julho de 2026</time></li>
+        <li>Quartas de Final: <time datetime="2026-07-07">07</time> e <time datetime="2026-07-08">08 de julho de 2026</time></li>
+        <li>Semifinais: <time datetime="2026-07-14">14</time> e <time datetime="2026-07-15">15 de julho de 2026</time></li>
+        <li>Final: <time datetime="2026-07-19">19 de julho de 2026</time> - MetLife Stadium, EUA</li>
+      </ul>
+    </section>
+  </main>
+
+  <hr>
+
+  <footer>
+    <p>
+      &copy; 2026 Portal FIFA Copa do Mundo |
+      <a href="https://www.fifa.com" target="_blank">Site Oficial da FIFA</a>
+    </p>
+    <p>Desenvolvido por: <strong>Marcos Antonio Santos Silva</strong></p>
+  </footer>
+
+</body>
+</html>
