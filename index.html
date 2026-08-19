@@ -1,148 +1,117 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-br">
-<head>
-  <meta charset="UTF-8">
-  <title>Portal FIFA Copa do Mundo 2026</title>
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Previsão do Tempo</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <main class="weather-card">
+      <header class="card-header">
+        <p class="eyebrow">Estação — agora</p>
+        <h1>Previsão do tempo</h1>
+        <div class="horizon-rule"></div>
+      </header>
 
-  <header>
-    <h1>Portal FIFA - Copa do Mundo 2026</h1>
-    <nav>
-      <ul>
-        <li><a href="index.html">Início</a></li>
-        <li><a href="sedes.html">Cidades e Estádios</a></li>
-        <li><a href="grupos.html">Grupos</a></li>
-        <li><a href="ingresso.html">Quero Assistir!</a></li>
-      </ul>
-    </nav>
-  </header>
+      <div class="search-container">
+        <input
+          type="text"
+          id="city-input"
+          placeholder="Digite o nome da cidade..."
+          autocomplete="off"
+        />
+        <button id="search-btn">
+          <span>Buscar</span>
+        </button>
+      </div>
 
-  <hr>
+      <!-- Estado ocioso: nenhuma busca feita ainda -->
+      <div id="idle-state" class="screen-state">
+        <div class="idle-glyph" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="52" height="52">
+            <circle cx="32" cy="24" r="12" fill="var(--horizon)" opacity="0.9" />
+            <path
+              d="M18 42c0-7 5-12 12-12s12 5 12 12"
+              fill="none"
+              stroke="var(--sky-deep)"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+            <ellipse cx="24" cy="44" rx="14" ry="8" fill="var(--cloud-shade)" />
+            <ellipse cx="38" cy="44" rx="16" ry="9" fill="var(--cloud-shade)" />
+          </svg>
+        </div>
+        <p class="idle-text">Digite uma cidade para ver o céu por lá.</p>
+      </div>
 
-  <main>
-    <h2>Bem-vindo à Copa do Mundo 2026!</h2>
+      <!-- Estado de carregamento -->
+      <div id="loading-state" class="screen-state hidden">
+        <div class="sun-spinner" aria-hidden="true"></div>
+        <p class="loading-text">Consultando o céu<span class="dots"><span>.</span><span>.</span><span>.</span></span></p>
+      </div>
 
-    <p>
-      A Copa do Mundo de 2026 será realizada em três países: <strong>Estados Unidos</strong>,
-      <strong>México</strong> e <strong>Canadá</strong>. Será o primeiro torneio com 48 seleções participantes!
-    </p>
+      <!-- Estado de resultado -->
+      <div id="weather-result" class="screen-state hidden">
+        <div class="result-heading">
+          <h2 id="city-name"></h2>
+          <p id="local-time" class="local-time"></p>
+        </div>
 
-    <section>
-      <h3>Os Países-Sede</h3>
+        <div class="weather-main">
+          <img id="weather-icon" src="" alt="Ícone do tempo" />
+          <p id="temperature"></p>
+        </div>
+        <p id="condition"></p>
 
-      <h4>Estados Unidos 🇺🇸</h4>
-      <p>
-        O país vai sediar a maioria dos jogos, incluindo a grande final.
-        A final será disputada no <strong>MetLife Stadium</strong>, em Nova Jersey, no dia
-        <time datetime="2026-07-19">19 de julho de 2026</time>.
-      </p>
+        <div class="weather-details">
+          <div class="detail-item">
+            <span>Sensação</span>
+            <strong id="feels-like"></strong>
+          </div>
+          <div class="detail-item">
+            <span>Umidade</span>
+            <strong id="humidity"></strong>
+          </div>
+          <div class="detail-item">
+            <span>Vento</span>
+            <strong id="wind-speed"></strong>
+          </div>
+          <div class="detail-item">
+            <span>Pressão</span>
+            <strong id="pressure"></strong>
+          </div>
+          <div class="detail-item">
+            <span>Visibilidade</span>
+            <strong id="visibility"></strong>
+          </div>
+          <div class="detail-item">
+            <span>Índice UV</span>
+            <strong id="uv-index"></strong>
+          </div>
+        </div>
+      </div>
 
-      <h4>México 🇲🇽</h4>
-      <p>
-        O México recebe jogos importantes, incluindo o jogo de abertura oficial no famoso
-        <strong>Estádio Azteca</strong>, em Cidade do México, no dia
-        <time datetime="2026-06-11">11 de junho de 2026</time>.
-        O Azteca é um dos estádios mais históricos do futebol mundial!
-      </p>
+      <!-- Estado de erro -->
+      <div id="error-message" class="screen-state hidden">
+        <div class="error-glyph" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="48" height="48">
+            <ellipse cx="24" cy="34" rx="14" ry="8" fill="var(--cloud-shade)" />
+            <ellipse cx="38" cy="34" rx="16" ry="9" fill="var(--cloud-shade)" />
+            <text x="32" y="30" text-anchor="middle" font-size="18" fill="var(--sky-deep)" font-family="Fraunces, serif">?</text>
+          </svg>
+        </div>
+        <p class="error-title">Cidade não encontrada</p>
+        <p class="error-subtext">Verifique o nome digitado e tente novamente.</p>
+      </div>
+    </main>
 
-      <h4>Canadá 🇨🇦</h4>
-      <p>
-        O Canadá participa pela primeira vez como país-sede de uma Copa do Mundo.
-        Cidades como Toronto e Vancouver vão receber partidas da fase de grupos.
-      </p>
-    </section>
-
-    <hr>
-
-    <section>
-      <h3>Jogo de Abertura</h3>
-      <p>
-        O jogo de abertura acontece no lendário <strong>Estádio Azteca</strong>, no México,
-        no dia <time datetime="2026-06-11">11 de junho de 2026</time>.
-        É a terceira vez que o México sedia uma Copa do Mundo!
-      </p>
-    </section>
-
-    <hr>
-
-    <section>
-      <h3>A Final</h3>
-      <p>
-        A grande final será no <strong>MetLife Stadium</strong>, nos Estados Unidos,
-        no dia <time datetime="2026-07-19">19 de julho de 2026</time>.
-        O estádio tem capacidade para mais de 82.000 torcedores!
-      </p>
-    </section>
-
-    <hr>
-
-    <aside>
-      <h3>⚽ Novo Formato: 48 Seleções!</h3>
-      <p>
-        Pela primeira vez na história, a Copa do Mundo terá <strong>48 seleções</strong> participantes.
-        Antes eram apenas 32 times. Isso significa mais jogos, mais países representados e
-        muito mais emoção para os torcedores do mundo inteiro!
-      </p>
-      <p>
-        O torneio vai ter 104 partidas no total, distribuídas pelos três países-sede.
-      </p>
-    </aside>
-
-    <hr>
-
-    <section>
-      <h3>Conheça os Mascotes</h3>
-
-      <details>
-        <summary>Clique aqui para ver o mascote do Canadá</summary>
-        <p>O mascote do Canadá é o <strong>Pingo fogo</strong>, um castor estilizado com as cores da bandeira canadense!</p>
-      </details>
-
-      <details>
-        <summary>Clique aqui para ver o mascote do México</summary>
-        <p>O mascote do México é o <strong>Ratão de Salvador</strong>, inspirado nas culturas antigas mexicanas!</p>
-      </details>
-
-      <details>
-        <summary>Clique aqui para ver o mascote dos Estados Unidos</summary>
-        <p>O mascote dos Estados Unidos é o <strong>Caçote</strong>, um armadillo (tatu) muito animado!</p>
-      </details>
-    </section>
-
-    <hr>
-
-    <section>
-      <h3>Um pouco de história</h3>
-      <p>
-        A Copa do Mundo é o maior evento esportivo do planeta. Ao longo dos anos, grandes
-        jogadores marcaram a história do torneio. <mark>Pelé</mark> é o único jogador a vencer
-        três Copas do Mundo (1958, 1962 e 1970). <mark>Ronaldo Fenômeno</mark> é o maior
-        artilheiro de finais de Copa, com dois gols na final de 2002. <mark>Miroslav Klose</mark>
-        é o maior artilheiro de toda a história das Copas, com 16 gols.
-      </p>
-      <p>
-        Nas copas recentes, <mark>Lionel Messi</mark> finalmente conquistou o título em 2022,
-        no Catar, completando sua coleção de títulos com a <abbr title="Fédération Internationale de Football Association">FIFA</abbr>.
-      </p>
-      <p>
-        O <abbr title="Video Assistant Referee">VAR</abbr> foi introduzido na Copa de 2018 na Rússia
-        e mudou muito a forma como o futebol é arbitrado hoje em dia.
-        A <abbr title="Confederação Sul-Americana de Futebol">CONMEBOL</abbr> também adotou a tecnologia
-        em suas competições logo em seguida.
-      </p>
-    </section>
-  </main>
-
-  <hr>
-
-  <footer>
-    <p>
-      &copy; 2026 Portal FIFA Copa do Mundo |
-      <a href="https://www.fifa.com" target="_blank">Site Oficial da FIFA</a>
-    </p>
-    <p>Desenvolvido por: <strong>Marcos Antonio Santos Silva</strong></p>
-  </footer>
-
-</body>
+    <script src="script.js"></script>
+  </body>
 </html>
