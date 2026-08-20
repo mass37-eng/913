@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Jogo da Forca</title>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Courier New', Courier, monospace;
+    background: #1e1e2f;
+    color: #f2f2f2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+  }
+
+  h1 {
+    letter-spacing: 4px;
+    color: #ffcb47;
+    margin-bottom: 5px;
+  }
+
+  #subtitulo {
+    color: #9a9ab0;
+    margin-bottom: 30px;
+  }
+
+  #palavra {
+    font-size: 3rem;
+    letter-spacing: 12px;
+    background: #2a2a40;
+    padding: 20px 40px;
+    border-radius: 12px;
+    border: 2px solid #3d3d5c;
+    margin-bottom: 25px;
+    min-width: 320px;
+  }
+
+  #status {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+  }
+
+  #tentativas {
+    font-size: 1.4rem;
+    color: #ff6b6b;
+    font-weight: bold;
+    margin-bottom: 25px;
+  }
+
+  #letrasUsadas {
+    color: #7fd1ff;
+    margin-bottom: 30px;
+    min-height: 20px;
+  }
+
+  button {
+    background: #ffcb47;
+    color: #1e1e2f;
+    border: none;
+    padding: 14px 34px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+
+  button:hover {
+    background: #ffd970;
+    transform: translateY(-2px);
+  }
+
+  #resultado {
+    margin-top: 25px;
+    font-size: 1.3rem;
+    min-height: 30px;
+  }
+
+  .venceu {
+    color: #6bff9e;
+  }
+
+  .perdeu {
+    color: #ff6b6b;
+  }
+</style>
+</head>
+<body>
+
+  <h1>JOGO DA FORCA</h1>
+  <p id="subtitulo">Descubra a palavra secreta letra por letra</p>
+
+  <div id="palavra">______</div>
+
+  <div id="status">Clique em "Jogar" para sortear uma nova palavra</div>
+  <div id="tentativas"></div>
+  <div id="letrasUsadas"></div>
+
+  <button onclick="iniciarJogo()">Jogar</button>
+
+  <div id="resultado"></div>
+
+  <script>
+    // ---------- BANCO DE PALAVRAS (15 opções) ----------
+    const bancoDePalavras = [
+      "ABACAXI", "COMPUTADOR", "ELEFANTE", "GIRAFA", "MONTANHA",
+      "FUTEBOL", "BORBOLETA", "TELEFONE", "ESTRELA", "CACHORRO",
+      "FLORESTA", "JAVASCRIPT", "OCEANO", "BICICLETA", "FOGUETE"
+    ];
+
+    const TENTATIVAS_MAXIMAS = 6;
+
+    // Elementos da tela
+    const elPalavra = document.getElementById("palavra");
+    const elStatus = document.getElementById("status");
+    const elTentativas = document.getElementById("tentativas");
+    const elLetrasUsadas = document.getElementById("letrasUsadas");
+    const elResultado = document.getElementById("resultado");
+
+    function iniciarJogo() {
+      elResultado.textContent = "";
+      elResultado.className = "";
+
+      // 1. Sorteia uma palavra do banco (índice aleatório)
+      const indiceSorteado = Math.floor(Math.random() * bancoDePalavras.length);
+      const palavraSecreta = bancoDePalavras[indiceSorteado];
+
+      // 2. Transforma a palavra secreta em um array de letras
+      const letrasPalavra = palavraSecreta.split("");
+
+      // 3. Cria o array "espelho" de underlines, mesmo tamanho da palavra
+      let tabuleiro = [];
+      for (let i = 0; i < letrasPalavra.length; i++) {
+        tabuleiro.push("_");
+      }
+
+      let tentativasRestantes = TENTATIVAS_MAXIMAS;
+      let letrasJaTentadas = [];
+      let acertou = false;
+
+      atualizarTela(tabuleiro, tentativasRestantes, letrasJaTentadas);
+
+      // 4. Loop principal do jogo: continua enquanto houver vidas e a palavra não for revelada
+      while (tentativasRestantes > 0 && tabuleiro.includes("_")) {
+
+        let letraDigitada = prompt(
+          "Tentativas restantes: " + tentativasRestantes + "\n" +
+          "Palavra atual: " + tabuleiro.join(" ") + "\n\n" +
+          "Digite uma letra:"
+        );
+
+        // Cancelou o prompt -> encerra o jogo
+        if (letraDigitada === null) {
+          elResultado.textContent = "Jogo interrompido pelo jogador.";
+          elResultado.className = "perdeu";
+          return;
+        }
+
+        letraDigitada = letraDigitada.trim().toUpperCase();
+
+        // Validação: precisa ser exatamente 1 letra
+        if (letraDigitada.length !== 1 || !/[A-ZÀ-Ú]/.test(letraDigitada)) {
+          alert("Digite apenas UMA letra válida!");
+          continue;
+        }
+
+        // Já tentou essa letra antes?
+        if (letrasJaTentadas.includes(letraDigitada)) {
+          alert("Você já tentou a letra \"" + letraDigitada + "\". Tente outra!");
+          continue;
+        }
+
+        letrasJaTentadas.push(letraDigitada);
+
+        // 5. Verifica rapidamente se a letra existe na palavra secreta
+        if (letrasPalavra.includes(letraDigitada)) {
+
+          // 6. Loop interno: varre a palavra secreta procurando todas as posições da letra
+          for (let i = 0; i < letrasPalavra.length; i++) {
+            if (letrasPalavra[i] === letraDigitada) {
+              tabuleiro[i] = letraDigitada;
+            }
+          }
+
+        } else {
+          tentativasRestantes--;
+        }
+
+        atualizarTela(tabuleiro, tentativasRestantes, letrasJaTentadas);
+      }
+
+      // 7. Verifica o desfecho do jogo
+      if (!tabuleiro.includes("_")) {
+        acertou = true;
+      }
+
+      if (acertou) {
+        alert("🎉 Parabéns! Você acertou a palavra: " + palavraSecreta);
+        elResultado.textContent = "Você venceu! A palavra era: " + palavraSecreta;
+        elResultado.className = "venceu";
+      } else {
+        alert("💀 Suas tentativas acabaram! A palavra era: " + palavraSecreta);
+        elResultado.textContent = "Você perdeu! A palavra era: " + palavraSecreta;
+        elResultado.className = "perdeu";
+      }
+
+      elPalavra.textContent = palavraSecreta.split("").join(" ");
+    }
+
+    function atualizarTela(tabuleiro, tentativasRestantes, letrasJaTentadas) {
+      elPalavra.textContent = tabuleiro.join(" ");
+      elStatus.textContent = "Jogo em andamento...";
+      elTentativas.textContent = "Tentativas restantes: " + tentativasRestantes;
+      elLetrasUsadas.textContent = letrasJaTentadas.length > 0
+        ? "Letras já tentadas: " + letrasJaTentadas.join(", ")
+        : "";
+    }
+  </script>
+
+</body>
+</html>
